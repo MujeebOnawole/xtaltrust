@@ -1,0 +1,28 @@
+# Model checkpoints (too large for GitHub — hosted on HuggingFace with Git LFS)
+models/
+*.pt
+
+# Example CIF files (available on HuggingFace Space)
+example_cifs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# HuggingFace
+.gitattributes
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project notes
+project_status.md
+feedback.txt
+ml_crash_course.txt
+plan.md
