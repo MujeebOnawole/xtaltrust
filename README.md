@@ -54,7 +54,7 @@ All masked graphs are batched into a single forward pass for efficiency.
 
 Each prediction is classified by ensemble consensus (CV < 10%) and XAI directional agreement (>=70% of atom attributions match expected direction):
 
-| Scenario | Consensus | Agreement | Interpretation |
+| Scenario | Consensus |Prediction-Explanation Agreement | Interpretation |
 |----------|-----------|-----------|----------------|
 | **A** | High | Yes | Trustworthy |
 | **B** | High | No | Overconfident |
