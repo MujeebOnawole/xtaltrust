@@ -34,6 +34,48 @@ from the public sources below.
   a genuine cross-functional distribution shift.
 - Reference: Choudhary et al. (2020), *npj Computational Materials* 6, 173.
 
+## The 705-structure test set
+
+The test set is the 10% held-out split of the 7,041 training structures
+(stratified by crystal system, seed 42). Its material_ids and formulas are the
+`material_id` and `formula` columns of `results/xai_results/xai_band_gap.csv` and
+`results/xai_results/xai_formation_energy_per_atom.csv` (705 rows each), and the
+per-structure true-vs-predicted values are in `results/test_predictions.csv`. A
+reader can pull the same 705 structures from the Materials Project by material_id
+and reproduce every number in the comparison.
+
+## Baseline models (the "more with less" comparison)
+
+XtalTrust is trained on **7,041** structures. The baselines below are pre-trained
+on the **full Materials Project (~130,000 structures, roughly 19x more data)** and
+are evaluated on the identical 705-structure test set by `src/baseline_eval.py`, so
+the comparison isolates data efficiency rather than test-set choice. Results are in
+`results/baseline_comparison.json`.
+
+All three baselines load through MatGL (no retraining), using these exact
+pre-trained model identifiers:
+
+| Baseline | Property | MatGL model id |
+|----------|----------|----------------|
+| MEGNet | Formation energy | `MEGNet-MP-2018.6.1-Eform` |
+| MEGNet | Band gap (multi-fidelity, PBE) | `MEGNet-MP-2019.4.1-BandGap-mfi` |
+| M3GNet | Formation energy | `M3GNet-MP-2018.6.1-Eform` |
+
+```python
+import matgl
+model = matgl.load_model("MEGNet-MP-2018.6.1-Eform")   # downloads on first use
+```
+
+- **MatGL** (loader and pre-trained weights) — https://github.com/materialsvirtuallab/matgl ;
+  the pre-trained models are in the MatGL registry under `pretrained_models/`.
+- **MEGNet** — Chen et al. (2019), *Chemistry of Materials* 31(9), 3564-3572.
+- **M3GNet** — Chen and Ong (2022), *Nature Computational Science* 2(11), 718-728.
+
+The MEGNet/M3GNet formation-energy weights (`MP-2018.6.1`) and the MEGNet
+band-gap weights (`MP-2019.4.1`) were fit on Materials Project snapshots of roughly
+130,000 structures. Running `src/baseline_eval.py` against the committed 705-row
+test set reproduces `results/baseline_comparison.json`.
+
 ## Model checkpoints
 
 Five ensemble checkpoints (~5.3 MB each) are hosted on the Hugging Face Space,
