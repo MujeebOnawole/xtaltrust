@@ -51,7 +51,6 @@ scenarios (A trustworthy, B overconfident, C underconfident, D unreliable).
 │   ├── external_ood_dedup.py     # deduplicate the external set against training
 │   └── external_ood_eval.py      # external enrichment + Spearman by trust scenario
 ├── app/                      # Hugging Face Gradio app (inference + XAI + 3D viewer)
-├── slurm/                    # HPC submission scripts (main pipeline + ablation + OOD)
 ├── data/                     # small tabular data + DATA_SOURCES.md (links to MP, JARVIS)
 ├── results/                  # small result artifacts for the tables and figures
 └── README.md
@@ -76,8 +75,8 @@ src/edge_ablation.py + src/edge_ablation_eval.py    edge-typing ablation
 src/external_ood_download.py + _dedup.py + _eval.py  external OOD trust test
 ```
 
-HPC users can run the dependency-chained pipeline via `slurm/run_all.sh`, and the
-analysis via `slurm/A1_edge_ablation.sh`, `slurm/B1_ext_dedup.sh`, `slurm/B2_ext_eval.sh`.
+Each script is a standalone entry point and is run with `python src/<script>.py`
+(see each file's argument parser for options).
 
 ## Data
 

@@ -29,6 +29,9 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
+# HPC submission scripts contain private cluster paths, accounts, and mounts
+slurm/
+
 # Local project notes (kept out of the public repo)
 project_status.md
 feedback.txt
