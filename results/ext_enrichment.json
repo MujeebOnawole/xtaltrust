@@ -1,0 +1,215 @@
+{
+  "n_evaluated": 4015,
+  "per_property": {
+    "formation_energy_per_atom": {
+      "offset_applied": 0.1971935736656189,
+      "mae_corrected": 0.24840524042423445,
+      "spearman_all": 0.9324953792187622,
+      "spearman_confident": 0.9304642082937171,
+      "spearman_scenarioA": 0.916855880935781,
+      "enrichment": {
+        "fixed": {
+          "tau=0.05": {
+            "confidence_only": {
+              "base_rate": 0.1855541718555417,
+              "precision": 0.18034557235421167,
+              "enrichment_factor": 0.9719294939626307,
+              "n_subset": 2778
+            },
+            "scenario_A": {
+              "base_rate": 0.1855541718555417,
+              "precision": 0.17153809295639674,
+              "enrichment_factor": 0.9244636821744067,
+              "n_subset": 2087
+            }
+          },
+          "tau=0.1": {
+            "confidence_only": {
+              "base_rate": 0.3339975093399751,
+              "precision": 0.32145428365730744,
+              "enrichment_factor": 0.9624451520388437,
+              "n_subset": 2778
+            },
+            "scenario_A": {
+              "base_rate": 0.3339975093399751,
+              "precision": 0.32582654528030663,
+              "enrichment_factor": 0.9755358533187406,
+              "n_subset": 2087
+            }
+          },
+          "tau=0.2": {
+            "confidence_only": {
+              "base_rate": 0.6044831880448319,
+              "precision": 0.5629949604031678,
+              "enrichment_factor": 0.9313657873995543,
+              "n_subset": 2778
+            },
+            "scenario_A": {
+              "base_rate": 0.6044831880448319,
+              "precision": 0.5577383804504072,
+              "enrichment_factor": 0.9226697970780325,
+              "n_subset": 2087
+            }
+          }
+        },
+        "empirical": {
+          "tau=0.05": {
+            "confidence_only": {
+              "base_rate": 0.1855541718555417,
+              "precision": 0.220795892169448,
+              "enrichment_factor": 1.1899268551145419,
+              "n_subset": 779
+            },
+            "scenario_A": {
+              "base_rate": 0.1855541718555417,
+              "precision": 0.22411347517730495,
+              "enrichment_factor": 1.2078061783045362,
+              "n_subset": 705
+            }
+          },
+          "tau=0.1": {
+            "confidence_only": {
+              "base_rate": 0.3339975093399751,
+              "precision": 0.42233632862644416,
+              "enrichment_factor": 1.2644894552089287,
+              "n_subset": 779
+            },
+            "scenario_A": {
+              "base_rate": 0.3339975093399751,
+              "precision": 0.42836879432624114,
+              "enrichment_factor": 1.2825508644443389,
+              "n_subset": 705
+            }
+          },
+          "tau=0.2": {
+            "confidence_only": {
+              "base_rate": 0.6044831880448319,
+              "precision": 0.6906290115532734,
+              "enrichment_factor": 1.1425115292074135,
+              "n_subset": 779
+            },
+            "scenario_A": {
+              "base_rate": 0.6044831880448319,
+              "precision": 0.6893617021276596,
+              "enrichment_factor": 1.1404150119664413,
+              "n_subset": 705
+            }
+          }
+        }
+      }
+    },
+    "band_gap": {
+      "offset_applied": 0.0,
+      "mae_corrected": 0.734673157626247,
+      "spearman_all": 0.6985489018723097,
+      "spearman_confident": 0.6168420498307415,
+      "spearman_scenarioA": 0.629491251118609,
+      "enrichment": {
+        "fixed": {
+          "tau=0.25": {
+            "confidence_only": {
+              "base_rate": 0.49389788293897885,
+              "precision": 0.23684210526315788,
+              "enrichment_factor": 0.47953658730790666,
+              "n_subset": 1140
+            },
+            "scenario_A": {
+              "base_rate": 0.49389788293897885,
+              "precision": 0.24358974358974358,
+              "enrichment_factor": 0.49319859834231994,
+              "n_subset": 780
+            }
+          },
+          "tau=0.5": {
+            "confidence_only": {
+              "base_rate": 0.6104607721046077,
+              "precision": 0.41842105263157897,
+              "enrichment_factor": 0.6854184113895511,
+              "n_subset": 1140
+            },
+            "scenario_A": {
+              "base_rate": 0.6104607721046077,
+              "precision": 0.4153846153846154,
+              "enrichment_factor": 0.6804444025986254,
+              "n_subset": 780
+            }
+          },
+          "tau=1.0": {
+            "confidence_only": {
+              "base_rate": 0.7457036114570361,
+              "precision": 0.618421052631579,
+              "enrichment_factor": 0.8293121330380059,
+              "n_subset": 1140
+            },
+            "scenario_A": {
+              "base_rate": 0.7457036114570361,
+              "precision": 0.6025641025641025,
+              "enrichment_factor": 0.8080477193703646,
+              "n_subset": 780
+            }
+          }
+        },
+        "empirical": {
+          "tau=0.25": {
+            "confidence_only": {
+              "base_rate": 0.49389788293897885,
+              "precision": 0.21621621621621623,
+              "enrichment_factor": 0.43777514276757845,
+              "n_subset": 1517
+            },
+            "scenario_A": {
+              "base_rate": 0.49389788293897885,
+              "precision": 0.22117400419287211,
+              "enrichment_factor": 0.4478132258368036,
+              "n_subset": 954
+            }
+          },
+          "tau=0.5": {
+            "confidence_only": {
+              "base_rate": 0.6104607721046077,
+              "precision": 0.3770599868160844,
+              "enrichment_factor": 0.6176645642866498,
+              "n_subset": 1517
+            },
+            "scenario_A": {
+              "base_rate": 0.6104607721046077,
+              "precision": 0.3668763102725367,
+              "enrichment_factor": 0.6009826135227396,
+              "n_subset": 954
+            }
+          },
+          "tau=1.0": {
+            "confidence_only": {
+              "base_rate": 0.7457036114570361,
+              "precision": 0.5774555042847725,
+              "enrichment_factor": 0.7743767033077361,
+              "n_subset": 1517
+            },
+            "scenario_A": {
+              "base_rate": 0.7457036114570361,
+              "precision": 0.5419287211740041,
+              "enrichment_factor": 0.7267347413205166,
+              "n_subset": 954
+            }
+          }
+        }
+      }
+    }
+  },
+  "cutoffs": {
+    "fixed": {
+      "cv": 0.1,
+      "agr": 0.7
+    },
+    "empirical": {
+      "formation_energy_per_atom": {
+        "cv_cut": 0.024546465650200817,
+        "agr_cut": 0.75
+      },
+      "band_gap": {
+        "cv_cut": 0.15939944386482233,
+        "agr_cut": 0.75
+      }
+    }
+  }
+}

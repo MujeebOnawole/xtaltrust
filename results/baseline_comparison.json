@@ -1,0 +1,36 @@
+{
+  "mineral_rgcn": {
+    "formation_energy_per_atom": {
+      "mae": 0.0729,
+      "rmse": 0.1035,
+      "r2": 0.989
+    },
+    "band_gap": {
+      "mae": 0.3149,
+      "rmse": 0.5896,
+      "r2": 0.871
+    }
+  },
+  "megnet_pretrained": {
+    "formation_energy_per_atom": {
+      "mae": 0.06875442637879961,
+      "rmse": 0.10756839827735207,
+      "r2": 0.9879592859508936,
+      "n_valid": 705
+    },
+    "band_gap": {
+      "mae": 0.53233892158603,
+      "rmse": 1.0217141822626243,
+      "r2": 0.613874641330688,
+      "n_valid": 705
+    }
+  },
+  "m3gnet_pretrained": {
+    "formation_energy_per_atom": {
+      "mae": 0.08264553502775968,
+      "rmse": 0.12315900367805367,
+      "r2": 0.9842160690394457,
+      "n_valid": 705
+    }
+  }
+}

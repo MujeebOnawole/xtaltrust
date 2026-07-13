@@ -1,0 +1,617 @@
+{
+  "n_samples": 705,
+  "cv_threshold": 0.1,
+  "agreement_threshold": 0.7,
+  "scenario_distribution": {
+    "formation_energy_per_atom": {
+      "B": 178,
+      "A": 427,
+      "C": 85,
+      "D": 15
+    },
+    "band_gap": {
+      "C": 396,
+      "D": 140,
+      "A": 100,
+      "B": 69
+    }
+  },
+  "formation_energy_per_atom_element_rules": {
+    "Ba": {
+      "mean_attr": -0.09876106143223518,
+      "std_attr": 0.1485943994976094,
+      "n_minerals": 44,
+      "is_metal": true
+    },
+    "Se": {
+      "mean_attr": -0.07823024445661791,
+      "std_attr": 0.2487332660197591,
+      "n_minerals": 30,
+      "is_metal": false
+    },
+    "Ca": {
+      "mean_attr": -0.12088238398234048,
+      "std_attr": 0.15107981215390281,
+      "n_minerals": 35,
+      "is_metal": true
+    },
+    "O": {
+      "mean_attr": -0.06680756433594166,
+      "std_attr": 0.07649982098802234,
+      "n_minerals": 162,
+      "is_metal": false
+    },
+    "Ce": {
+      "mean_attr": -0.14647581371123142,
+      "std_attr": 0.1755355313574626,
+      "n_minerals": 25,
+      "is_metal": true
+    },
+    "Sb": {
+      "mean_attr": 0.06169816484485847,
+      "std_attr": 0.07919411715558326,
+      "n_minerals": 23,
+      "is_metal": false
+    },
+    "Rb": {
+      "mean_attr": 0.06341785541525832,
+      "std_attr": 0.11652951731300251,
+      "n_minerals": 37,
+      "is_metal": true
+    },
+    "F": {
+      "mean_attr": -0.1280778155931623,
+      "std_attr": 0.23239794352632864,
+      "n_minerals": 56,
+      "is_metal": false
+    },
+    "Al": {
+      "mean_attr": -0.05118509783513016,
+      "std_attr": 0.07904117428114242,
+      "n_minerals": 30,
+      "is_metal": true
+    },
+    "Si": {
+      "mean_attr": 0.015693224966526035,
+      "std_attr": 0.18096821506353486,
+      "n_minerals": 21,
+      "is_metal": false
+    },
+    "La": {
+      "mean_attr": -0.20639773827742752,
+      "std_attr": 0.2344972649332065,
+      "n_minerals": 41,
+      "is_metal": true
+    },
+    "I": {
+      "mean_attr": -0.022213138722711138,
+      "std_attr": 0.09706433922572211,
+      "n_minerals": 12,
+      "is_metal": false
+    },
+    "Li": {
+      "mean_attr": 0.015779775310130344,
+      "std_attr": 0.045539606527462057,
+      "n_minerals": 35,
+      "is_metal": true
+    },
+    "Nb": {
+      "mean_attr": 0.011071751101149453,
+      "std_attr": 0.07078001030906109,
+      "n_minerals": 12,
+      "is_metal": true
+    },
+    "H": {
+      "mean_attr": 0.06613626470789313,
+      "std_attr": 0.053403232120856486,
+      "n_minerals": 16,
+      "is_metal": false
+    },
+    "Ni": {
+      "mean_attr": 0.06291586994009553,
+      "std_attr": 0.10936527531270497,
+      "n_minerals": 37,
+      "is_metal": true
+    },
+    "Br": {
+      "mean_attr": -0.0048881591608126995,
+      "std_attr": 0.07604841276487702,
+      "n_minerals": 16,
+      "is_metal": false
+    },
+    "Sr": {
+      "mean_attr": -0.0757349624176218,
+      "std_attr": 0.058476282540523596,
+      "n_minerals": 33,
+      "is_metal": true
+    },
+    "Ga": {
+      "mean_attr": 0.00884009220383384,
+      "std_attr": 0.06073785264685458,
+      "n_minerals": 22,
+      "is_metal": true
+    },
+    "Ti": {
+      "mean_attr": -0.08371650857083937,
+      "std_attr": 0.09244569593624156,
+      "n_minerals": 17,
+      "is_metal": true
+    },
+    "V": {
+      "mean_attr": -0.0012978233148654302,
+      "std_attr": 0.09661351250985077,
+      "n_minerals": 20,
+      "is_metal": true
+    },
+    "Fe": {
+      "mean_attr": 0.07722556380889355,
+      "std_attr": 0.10558177077982452,
+      "n_minerals": 26,
+      "is_metal": true
+    },
+    "W": {
+      "mean_attr": -0.00963181091679467,
+      "std_attr": 0.05507289347694164,
+      "n_minerals": 9,
+      "is_metal": true
+    },
+    "P": {
+      "mean_attr": -0.059024607141812645,
+      "std_attr": 0.07837130270008164,
+      "n_minerals": 27,
+      "is_metal": false
+    },
+    "Cl": {
+      "mean_attr": -0.015060005166257422,
+      "std_attr": 0.05735781549386575,
+      "n_minerals": 32,
+      "is_metal": false
+    },
+    "Pb": {
+      "mean_attr": 0.04402957515170177,
+      "std_attr": 0.08747632845627311,
+      "n_minerals": 16,
+      "is_metal": true
+    },
+    "Cd": {
+      "mean_attr": 0.182193024456501,
+      "std_attr": 0.1092077752121462,
+      "n_minerals": 10,
+      "is_metal": true
+    },
+    "Sn": {
+      "mean_attr": 0.02672228318723765,
+      "std_attr": 0.06570553847093502,
+      "n_minerals": 22,
+      "is_metal": true
+    },
+    "K": {
+      "mean_attr": 0.04866123933723007,
+      "std_attr": 0.05704190973895284,
+      "n_minerals": 46,
+      "is_metal": true
+    },
+    "Sc": {
+      "mean_attr": -0.222906429034013,
+      "std_attr": 0.2283048890616595,
+      "n_minerals": 13,
+      "is_metal": true
+    },
+    "Ag": {
+      "mean_attr": 0.1288771005790858,
+      "std_attr": 0.12791446418170418,
+      "n_minerals": 20,
+      "is_metal": true
+    },
+    "Mn": {
+      "mean_attr": 0.05390133580104227,
+      "std_attr": 0.10604036258295783,
+      "n_minerals": 28,
+      "is_metal": true
+    },
+    "Na": {
+      "mean_attr": 0.04135799295799706,
+      "std_attr": 0.03628950164145948,
+      "n_minerals": 31,
+      "is_metal": true
+    },
+    "Cr": {
+      "mean_attr": 0.09663485600834801,
+      "std_attr": 0.07956226265435956,
+      "n_minerals": 7,
+      "is_metal": true
+    },
+    "N": {
+      "mean_attr": 0.14538643948542765,
+      "std_attr": 0.15326299504291258,
+      "n_minerals": 26,
+      "is_metal": false
+    },
+    "Y": {
+      "mean_attr": -0.18254807641108833,
+      "std_attr": 0.125299930835731,
+      "n_minerals": 20,
+      "is_metal": true
+    },
+    "U": {
+      "mean_attr": -0.2957599237561226,
+      "std_attr": 0.41688213238364935,
+      "n_minerals": 16,
+      "is_metal": true
+    },
+    "Cu": {
+      "mean_attr": 0.16364770698727985,
+      "std_attr": 0.1586629475819184,
+      "n_minerals": 33,
+      "is_metal": true
+    },
+    "Ge": {
+      "mean_attr": 0.014953997613931144,
+      "std_attr": 0.04835347579276562,
+      "n_minerals": 36,
+      "is_metal": false
+    },
+    "S": {
+      "mean_attr": -0.03542580096920331,
+      "std_attr": 0.06628927549623505,
+      "n_minerals": 50,
+      "is_metal": false
+    },
+    "Zn": {
+      "mean_attr": 0.08806756417653712,
+      "std_attr": 0.08105992488981684,
+      "n_minerals": 19,
+      "is_metal": true
+    },
+    "Te": {
+      "mean_attr": 0.09447710340221722,
+      "std_attr": 0.10978923629740574,
+      "n_minerals": 15,
+      "is_metal": false
+    },
+    "Mg": {
+      "mean_attr": -0.06779484373206893,
+      "std_attr": 0.06962179163042675,
+      "n_minerals": 16,
+      "is_metal": true
+    },
+    "Co": {
+      "mean_attr": 0.1549950803940495,
+      "std_attr": 0.11786695350528695,
+      "n_minerals": 16,
+      "is_metal": true
+    },
+    "Bi": {
+      "mean_attr": 0.12710984482576973,
+      "std_attr": 0.1099969309812884,
+      "n_minerals": 19,
+      "is_metal": true
+    },
+    "B": {
+      "mean_attr": -0.02886810827822912,
+      "std_attr": 0.06836130920469524,
+      "n_minerals": 14,
+      "is_metal": false
+    },
+    "C": {
+      "mean_attr": 0.095630530681875,
+      "std_attr": 0.11892825080990012,
+      "n_minerals": 12,
+      "is_metal": false
+    },
+    "Zr": {
+      "mean_attr": -0.05139763590536619,
+      "std_attr": 0.09418135440659973,
+      "n_minerals": 19,
+      "is_metal": true
+    },
+    "As": {
+      "mean_attr": 0.05596455764781021,
+      "std_attr": 0.08380449886822106,
+      "n_minerals": 27,
+      "is_metal": false
+    },
+    "Mo": {
+      "mean_attr": 0.06327362855275472,
+      "std_attr": 0.11733863603103974,
+      "n_minerals": 9,
+      "is_metal": true
+    },
+    "Be": {
+      "mean_attr": -0.02919316291809082,
+      "std_attr": 0.0,
+      "n_minerals": 1,
+      "is_metal": true
+    }
+  },
+  "band_gap_element_rules": {
+    "Ba": {
+      "mean_attr": -0.05116039680110084,
+      "std_attr": 0.3210508342600785,
+      "n_minerals": 12,
+      "is_metal": true
+    },
+    "Se": {
+      "mean_attr": 0.20212007562319437,
+      "std_attr": 0.3712654833995066,
+      "n_minerals": 6,
+      "is_metal": false
+    },
+    "Ca": {
+      "mean_attr": 0.07475991140712392,
+      "std_attr": 0.20834971643271485,
+      "n_minerals": 11,
+      "is_metal": true
+    },
+    "O": {
+      "mean_attr": 0.05453901068988816,
+      "std_attr": 0.09260110251384228,
+      "n_minerals": 55,
+      "is_metal": false
+    },
+    "Rb": {
+      "mean_attr": -0.26423633297284443,
+      "std_attr": 0.23150213547946927,
+      "n_minerals": 10,
+      "is_metal": true
+    },
+    "F": {
+      "mean_attr": 0.30801796632469014,
+      "std_attr": 0.7136328648093775,
+      "n_minerals": 18,
+      "is_metal": false
+    },
+    "Li": {
+      "mean_attr": 0.26065628948035063,
+      "std_attr": 0.18800634518586687,
+      "n_minerals": 18,
+      "is_metal": true
+    },
+    "Cr": {
+      "mean_attr": -0.7083293994267782,
+      "std_attr": 0.4530789133608255,
+      "n_minerals": 3,
+      "is_metal": true
+    },
+    "Ag": {
+      "mean_attr": -1.0334234436353047,
+      "std_attr": 1.5898513632146178,
+      "n_minerals": 3,
+      "is_metal": true
+    },
+    "K": {
+      "mean_attr": -0.004659590048667712,
+      "std_attr": 0.241044615589415,
+      "n_minerals": 13,
+      "is_metal": true
+    },
+    "La": {
+      "mean_attr": -0.05239515172110664,
+      "std_attr": 0.4578101080778856,
+      "n_minerals": 6,
+      "is_metal": true
+    },
+    "Sc": {
+      "mean_attr": 0.23832751313845316,
+      "std_attr": 0.48101892677567437,
+      "n_minerals": 6,
+      "is_metal": true
+    },
+    "H": {
+      "mean_attr": 0.03540971254309019,
+      "std_attr": 0.05431079505974395,
+      "n_minerals": 16,
+      "is_metal": false
+    },
+    "Ge": {
+      "mean_attr": -0.5205483204788631,
+      "std_attr": 0.7749842300143152,
+      "n_minerals": 6,
+      "is_metal": false
+    },
+    "Cl": {
+      "mean_attr": 0.12067893851134513,
+      "std_attr": 0.16712456553582652,
+      "n_minerals": 12,
+      "is_metal": false
+    },
+    "Na": {
+      "mean_attr": -0.012833981941907834,
+      "std_attr": 0.1713418783415009,
+      "n_minerals": 13,
+      "is_metal": true
+    },
+    "Cd": {
+      "mean_attr": -0.1981818675994873,
+      "std_attr": 0.043012380599975586,
+      "n_minerals": 2,
+      "is_metal": true
+    },
+    "S": {
+      "mean_attr": 0.22696253508329386,
+      "std_attr": 0.24334231228786518,
+      "n_minerals": 10,
+      "is_metal": false
+    },
+    "Br": {
+      "mean_attr": 0.1382941272523668,
+      "std_attr": 0.19120371953942164,
+      "n_minerals": 9,
+      "is_metal": false
+    },
+    "Bi": {
+      "mean_attr": -0.017160932223002107,
+      "std_attr": 0.17595599346795893,
+      "n_minerals": 4,
+      "is_metal": true
+    },
+    "B": {
+      "mean_attr": 0.1589929163455963,
+      "std_attr": 0.1386874604022797,
+      "n_minerals": 4,
+      "is_metal": false
+    },
+    "N": {
+      "mean_attr": -0.01426538328329722,
+      "std_attr": 0.04242687884700692,
+      "n_minerals": 4,
+      "is_metal": false
+    },
+    "I": {
+      "mean_attr": 0.13153600692749023,
+      "std_attr": 0.26459498540395193,
+      "n_minerals": 4,
+      "is_metal": false
+    },
+    "Pb": {
+      "mean_attr": -0.16471548875172934,
+      "std_attr": 0.2820786973726175,
+      "n_minerals": 3,
+      "is_metal": true
+    },
+    "Sr": {
+      "mean_attr": 0.11783380806446075,
+      "std_attr": 0.18787511327573264,
+      "n_minerals": 8,
+      "is_metal": true
+    },
+    "Y": {
+      "mean_attr": -0.24714048455158869,
+      "std_attr": 0.17592216443206543,
+      "n_minerals": 3,
+      "is_metal": true
+    },
+    "As": {
+      "mean_attr": -0.45819948861996335,
+      "std_attr": 0.45810708877845613,
+      "n_minerals": 6,
+      "is_metal": false
+    },
+    "Zn": {
+      "mean_attr": -0.06499901413917542,
+      "std_attr": 0.16824615418271388,
+      "n_minerals": 6,
+      "is_metal": true
+    },
+    "P": {
+      "mean_attr": 0.10837420111610775,
+      "std_attr": 0.2549263940880524,
+      "n_minerals": 14,
+      "is_metal": false
+    },
+    "Si": {
+      "mean_attr": 0.565131425857544,
+      "std_attr": 0.6616730984170152,
+      "n_minerals": 3,
+      "is_metal": false
+    },
+    "W": {
+      "mean_attr": 0.4428456624348958,
+      "std_attr": 0.31275044880452013,
+      "n_minerals": 3,
+      "is_metal": true
+    },
+    "C": {
+      "mean_attr": 0.000764012336730957,
+      "std_attr": 0.08645671957607236,
+      "n_minerals": 4,
+      "is_metal": false
+    },
+    "Co": {
+      "mean_attr": -2.942112445831299,
+      "std_attr": 0.0,
+      "n_minerals": 1,
+      "is_metal": true
+    },
+    "Al": {
+      "mean_attr": 0.29864344994227093,
+      "std_attr": 0.37247282628981,
+      "n_minerals": 9,
+      "is_metal": true
+    },
+    "Ga": {
+      "mean_attr": 0.7106049060821533,
+      "std_attr": 0.0,
+      "n_minerals": 1,
+      "is_metal": true
+    },
+    "Cu": {
+      "mean_attr": -0.5158501416444778,
+      "std_attr": 0.4321970194578171,
+      "n_minerals": 2,
+      "is_metal": true
+    },
+    "Ti": {
+      "mean_attr": 0.3286898136138916,
+      "std_attr": 0.0,
+      "n_minerals": 1,
+      "is_metal": true
+    },
+    "Nb": {
+      "mean_attr": -0.2546508312225342,
+      "std_attr": 0.0,
+      "n_minerals": 1,
+      "is_metal": true
+    },
+    "V": {
+      "mean_attr": -0.1783570647239685,
+      "std_attr": 0.14882207945970038,
+      "n_minerals": 3,
+      "is_metal": true
+    },
+    "Zr": {
+      "mean_attr": -0.4628363450368245,
+      "std_attr": 0.45561983157661246,
+      "n_minerals": 3,
+      "is_metal": true
+    },
+    "Sn": {
+      "mean_attr": -0.4690035581588745,
+      "std_attr": 0.0,
+      "n_minerals": 1,
+      "is_metal": true
+    },
+    "Sb": {
+      "mean_attr": -1.230208158493042,
+      "std_attr": 0.0,
+      "n_minerals": 1,
+      "is_metal": false
+    },
+    "Te": {
+      "mean_attr": -0.057904839515686035,
+      "std_attr": 0.0,
+      "n_minerals": 1,
+      "is_metal": false
+    },
+    "Mg": {
+      "mean_attr": 0.05563241527194068,
+      "std_attr": 0.082217227329363,
+      "n_minerals": 7,
+      "is_metal": true
+    },
+    "Mo": {
+      "mean_attr": 0.12063407897949219,
+      "std_attr": 0.0,
+      "n_minerals": 1,
+      "is_metal": true
+    },
+    "U": {
+      "mean_attr": -0.6669671535491943,
+      "std_attr": 0.0,
+      "n_minerals": 1,
+      "is_metal": true
+    },
+    "Fe": {
+      "mean_attr": -0.5828604698181152,
+      "std_attr": 0.4132680206122899,
+      "n_minerals": 3,
+      "is_metal": true
+    },
+    "Mn": {
+      "mean_attr": -0.4430067539215088,
+      "std_attr": 0.0,
+      "n_minerals": 1,
+      "is_metal": true
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "n_external_total": 5207,
+  "n_mp_reference": 7041,
+  "n_unreadable": 0,
+  "n_structure_duplicates_removed": 1192,
+  "n_disjoint_kept": 4015,
+  "n_disjoint_novel_composition": 3434,
+  "n_disjoint_same_composition_diff_structure": 581,
+  "frac_removed": 0.2289226041866718,
+  "frac_disjoint": 0.7710773958133282,
+  "matcher": {
+    "ltol": 0.2,
+    "stol": 0.3,
+    "angle_tol": 5.0,
+    "primitive_cell": true,
+    "attempt_supercell": true
+  },
+  "note": "Disjoint set = structures with no StructureMatcher hit in MP. \"novel_composition\" entries carry a reduced formula absent from MP and are the strongest OOD cases; \"same_composition_diff_structure\" are novel polymorphs of MP compositions."
+}

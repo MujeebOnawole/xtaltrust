@@ -1,16 +1,24 @@
-# Model checkpoints (too large for GitHub — hosted on HuggingFace with Git LFS)
+# Model checkpoints (too large for GitHub; hosted on the Hugging Face Space)
 models/
+app/models/
 *.pt
 
-# Example CIF files (available on HuggingFace Space)
-example_cifs/
+# Large raw / processed data (regenerate from data/DATA_SOURCES.md)
+*.zip
+*.tar.gz
+data/cifs/
+data/processed/
+data/ext_ood/cifs/
+
+# Example CIF files (available on the Hugging Face Space)
+app/example_cifs/
 
 # Python
 __pycache__/
 *.pyc
 *.pyo
 
-# HuggingFace
+# Hugging Face
 .gitattributes
 
 # IDE
@@ -21,7 +29,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Project notes
+# Local project notes (kept out of the public repo)
 project_status.md
 feedback.txt
 ml_crash_course.txt

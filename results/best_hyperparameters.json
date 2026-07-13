@@ -1,0 +1,10 @@
+{
+  "hidden_dim": 256,
+  "num_conv_layers": 4,
+  "dropout": 0.0528424535022525,
+  "learning_rate": 0.0005202105604569011,
+  "weight_decay": 5.540263092585966e-05,
+  "batch_size": 16,
+  "best_mae": 0.17321817279940088,
+  "node_feature_dim": 100
+}

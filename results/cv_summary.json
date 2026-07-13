@@ -1,0 +1,21 @@
+{
+  "n_repeats": 3,
+  "n_folds": 5,
+  "total_folds": 15,
+  "property_names": [
+    "formation_energy_per_atom",
+    "band_gap"
+  ],
+  "formation_energy_per_atom_mae": {
+    "mean": 0.08606553971767425,
+    "std": 0.0025279640436946223,
+    "min": 0.0798991471529007,
+    "max": 0.08978601545095444
+  },
+  "band_gap_mae": {
+    "mean": 0.35981767574946083,
+    "std": 0.013107783916097697,
+    "min": 0.34144628047943115,
+    "max": 0.38742944598197937
+  }
+}
