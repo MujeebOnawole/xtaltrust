@@ -169,8 +169,13 @@ def summarize_xai(elements, attributions, predictions):
         cv = predictions[prop]['cv']
         pop_mean = PROPERTY_MEANS.get(prop, 0.0)
 
-        # Consensus check: CV < 10%
-        consensus = cv < 0.10
+        # Consensus check on the scale of the property:
+        # formation energy uses CV < 10%; band gap is floored at zero, so it uses
+        # the absolute ensemble spread, sigma < 0.05 eV.
+        if prop == 'band_gap':
+            consensus = predictions[prop]['std'] < 0.05
+        else:
+            consensus = cv < 0.10
 
         # Agreement check: does attribution direction match prediction vs mean?
         if pred > pop_mean:
@@ -267,7 +272,7 @@ def create_3d_visualization(structure, elements, attributions, prop, title=""):
 
     # Atom scatter
     colors = attrs
-    sizes = 8 + 12 * (np.abs(attrs) / abs_max)
+    sizes = 14 + 14 * (np.abs(attrs) / abs_max)
 
     # Element labels for hover
     hover_text = [
@@ -322,52 +327,43 @@ def create_3d_visualization(structure, elements, attributions, prop, title=""):
             traces.append(go.Scatter3d(
                 x=[p0[0], p1[0]], y=[p0[1], p1[1]], z=[p0[2], p1[2]],
                 mode='lines',
-                line=dict(color='gray', width=2),
+                line=dict(color='#94a3b8', width=2),
                 showlegend=False,
                 hoverinfo='skip',
             ))
     except Exception:
         pass
 
-    # Bonds: use nearest neighbors from pymatgen (fast, no O(N^2) loop)
+    # Bonds: an atom pair is bonded if the distance is within 25% of either atom's nearest-neighbour distance
     try:
-        neighbors = structure.get_all_neighbors(3.5, include_index=True)
-        drawn = set()
+        neighbors = structure.get_all_neighbors(4.5, include_index=True)
+        nn = [min((n[1] for n in sn), default=0.0) for sn in neighbors]
         bond_x, bond_y, bond_z = [], [], []
         for i, site_neighbors in enumerate(neighbors):
             for neighbor in site_neighbors:
-                j = neighbor[2]
-                key = (min(i, j), max(i, j))
-                if key not in drawn:
-                    drawn.add(key)
-                    bond_x.extend([coords[i][0], coords[j][0], None])
-                    bond_y.extend([coords[i][1], coords[j][1], None])
-                    bond_z.extend([coords[i][2], coords[j][2], None])
+                j = neighbor[2]; d = neighbor[1]
+                if d > 1.25 * min(max(nn[i], 1e-6), 1e9) and d > 1.25 * max(nn[j], 1e-6):
+                    continue
+                # half-bond from atom i toward its neighbour (complete when both ends are in the cell)
+                p0 = coords[i]; p1 = p0 + 0.5 * (np.array(neighbor[0].coords) - p0)
+                bond_x.extend([p0[0], p1[0], None]); bond_y.extend([p0[1], p1[1], None]); bond_z.extend([p0[2], p1[2], None])
         if bond_x:
             traces.append(go.Scatter3d(
-                x=bond_x, y=bond_y, z=bond_z,
-                mode='lines',
-                line=dict(color='lightgray', width=1),
-                showlegend=False,
-                hoverinfo='skip',
-            ))
+                x=bond_x, y=bond_y, z=bond_z, mode='lines',
+                line=dict(color='#64748b', width=5), showlegend=False, hoverinfo='skip'))
     except Exception:
         pass
 
     prop_label = PROPERTY_LABELS.get(prop, prop)
     fig = go.Figure(data=traces)
+    ax = dict(visible=False, showbackground=False, showgrid=False, zeroline=False)
     fig.update_layout(
         title=dict(text=title or f"XAI: {prop_label}", font=dict(size=16)),
-        scene=dict(
-            xaxis_title='x (A)',
-            yaxis_title='y (A)',
-            zaxis_title='z (A)',
-            aspectmode='data',
-            bgcolor='white',
-        ),
-        width=700,
-        height=550,
-        margin=dict(l=10, r=10, t=50, b=10),
+        scene=dict(xaxis=ax, yaxis=ax, zaxis=ax, aspectmode='data', bgcolor='white',
+                   camera=dict(eye=dict(x=1.35, y=1.35, z=0.9))),
+        height=620,
+        margin=dict(l=0, r=0, t=50, b=0),
+        paper_bgcolor='white',
         showlegend=False,
     )
 

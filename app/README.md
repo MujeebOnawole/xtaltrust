@@ -23,7 +23,7 @@ The architecture and the trust self-check are property-agnostic. Formation energ
 
 | | |
 |---|---|
-| **Architecture** | Relational GCN with 4 chemically-typed edges |
+| **Architecture** | Relational GCN with 4 bond-type edges |
 | **Training data** | 7,041 crystal structures from Materials Project (DFT-optimized, VASP/PBE) |
 | **Validation** | 3x5 repeated K-fold cross-validation (15 folds) |
 | **Ensemble** | Top 5 models selected by validation MAE |

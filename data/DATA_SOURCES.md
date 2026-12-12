@@ -78,6 +78,6 @@ test set reproduces `results/baseline_comparison.json`.
 
 ## Model checkpoints
 
-Five ensemble checkpoints (~5.3 MB each) are hosted on the Hugging Face Space,
-not in this repository. Download the `.pt` files into `app/models/` to run the
-app locally, or regenerate them with the training pipeline (`slurm/run_all.sh`).
+Model checkpoints are not committed to this repository. Regenerate them with the
+training pipeline in `src/` (`hyper.py`, then `stat_val.py`), which writes the five-model
+ensemble into `results/`, and copy the `.pt` files into `app/models/` to run the app locally.
