@@ -2,6 +2,7 @@
 models/
 app/models/
 *.pt
+!checkpoints/*.pt
 
 # Large raw / processed data (regenerate from data/DATA_SOURCES.md)
 *.zip

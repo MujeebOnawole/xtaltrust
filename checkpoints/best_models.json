@@ -1,0 +1,67 @@
+{
+ "description": "Selected ensemble: the five cross-validation checkpoints with the lowest validation MAE for formation energy (3 repeats x 5 folds = 15 trained models, the all-model set). These five are the files in hf_space/models and in checkpoints/.",
+ "selection_rule": "lowest validation formation-energy MAE, one checkpoint per repeat/fold",
+ "selection_split": "validation folds of the 3x5 repeated cross-validation over the training+validation pool (6,336 crystals); the 705-crystal test set was not used for selection",
+ "test_results_selected_ensemble": {
+  "ensemble_size": 5,
+  "test_samples": 705,
+  "property_names": [
+   "formation_energy_per_atom",
+   "band_gap"
+  ],
+  "formation_energy_per_atom": {
+   "mae": 0.07286371290683746,
+   "rmse": 0.1035110205411911,
+   "r2": 0.988850474357605,
+   "n_samples": 705
+  },
+  "band_gap": {
+   "mae": 0.31494012475013733,
+   "rmse": 0.5896058082580566,
+   "r2": 0.8714141845703125,
+   "n_samples": 705
+  }
+ },
+ "members": [
+  {
+   "file": "repeat2_fold0_best.pt",
+   "repeat": 2,
+   "fold": 0,
+   "md5": "1abfc7e3a32ab3726c1d4395c8d8a25d",
+   "validation_mae_formation_energy_eV_per_atom": 0.0799,
+   "validation_mae_band_gap_eV": 0.3541
+  },
+  {
+   "file": "repeat0_fold1_best.pt",
+   "repeat": 0,
+   "fold": 1,
+   "md5": "25dc1d4b5bbab141db757829693bc3e1",
+   "validation_mae_formation_energy_eV_per_atom": 0.0819,
+   "validation_mae_band_gap_eV": 0.3414
+  },
+  {
+   "file": "repeat2_fold2_best.pt",
+   "repeat": 2,
+   "fold": 2,
+   "md5": "6630ff3e4a786bd63b16cf83b4be5b33",
+   "validation_mae_formation_energy_eV_per_atom": 0.0841,
+   "validation_mae_band_gap_eV": 0.3578
+  },
+  {
+   "file": "repeat2_fold4_best.pt",
+   "repeat": 2,
+   "fold": 4,
+   "md5": "a1cfe54db26a01a372e669e971ae3291",
+   "validation_mae_formation_energy_eV_per_atom": 0.085,
+   "validation_mae_band_gap_eV": 0.3638
+  },
+  {
+   "file": "repeat2_fold3_best.pt",
+   "repeat": 2,
+   "fold": 3,
+   "md5": "18edd6adfea243f65a08e2c28207d340",
+   "validation_mae_formation_energy_eV_per_atom": 0.0856,
+   "validation_mae_band_gap_eV": 0.3443
+  }
+ ]
+}

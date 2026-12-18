@@ -47,7 +47,7 @@ and reproduce every number in the comparison.
 ## Baseline models (the "more with less" comparison)
 
 XtalTrust is trained on **7,041** structures. The baselines below are pre-trained
-on the **full Materials Project (~130,000 structures, roughly 19x more data)** and
+on **62,315 Materials Project structures (about nine times more data)** and
 are evaluated on the identical 705-structure test set by `src/baseline_eval.py`, so
 the comparison isolates data efficiency rather than test-set choice. Results are in
 `results/baseline_comparison.json`.

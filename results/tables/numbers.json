@@ -1,0 +1,351 @@
+{
+ "ef_test": {
+  "A": {
+   "n": 328,
+   "share": 46.5,
+   "mae": 0.06,
+   "within": 54.3,
+   "ef": 1.15,
+   "mae_over_sd": 0.062
+  },
+  "B": {
+   "n": 150,
+   "share": 21.3,
+   "mae": 0.052,
+   "within": 56.7,
+   "ef": 1.2,
+   "mae_over_sd": 0.054
+  },
+  "C": {
+   "n": 184,
+   "share": 26.1,
+   "mae": 0.105,
+   "within": 31.5,
+   "ef": 0.67,
+   "mae_over_sd": 0.109
+  },
+  "D": {
+   "n": 43,
+   "share": 6.1,
+   "mae": 0.108,
+   "within": 30.2,
+   "ef": 0.64,
+   "mae_over_sd": 0.112
+  },
+  "AB": {
+   "n": 478,
+   "share": 67.8,
+   "mae": 0.057,
+   "within": 55.0,
+   "ef": 1.16,
+   "mae_over_sd": 0.06
+  },
+  "CD": {
+   "n": 227,
+   "share": 32.2,
+   "mae": 0.105,
+   "within": 31.3,
+   "ef": 0.66,
+   "mae_over_sd": 0.109
+  },
+  "all": {
+   "n": 705,
+   "share": 100.0,
+   "mae": 0.073,
+   "within": 47.4,
+   "ef": 1.0,
+   "mae_over_sd": 0.076
+  },
+  "odds_ratio": 2.7,
+  "spearman_sigma_err": 0.36,
+  "spearman_cv_err": 0.09,
+  "cv_rule": {
+   "A_share": 60.6,
+   "A_n": 427,
+   "A_mae": 0.075,
+   "A_within": 47.5,
+   "A_ef": 1.0,
+   "AB_mae": 0.072,
+   "CD_mae": 0.075
+  }
+ },
+ "ef_ext": {
+  "A": {
+   "n": 1516,
+   "share": 37.8,
+   "mae": 0.165,
+   "within": 21.0,
+   "ef": 1.13,
+   "mae_over_sd": 0.171
+  },
+  "B": {
+   "n": 516,
+   "share": 12.9,
+   "mae": 0.177,
+   "within": 22.7,
+   "ef": 1.22,
+   "mae_over_sd": 0.184
+  },
+  "C": {
+   "n": 1498,
+   "share": 37.3,
+   "mae": 0.358,
+   "within": 15.5,
+   "ef": 0.83,
+   "mae_over_sd": 0.372
+  },
+  "D": {
+   "n": 485,
+   "share": 12.1,
+   "mae": 0.245,
+   "within": 15.9,
+   "ef": 0.86,
+   "mae_over_sd": 0.254
+  },
+  "AB": {
+   "n": 2032,
+   "share": 50.6,
+   "mae": 0.168,
+   "within": 21.5,
+   "ef": 1.16,
+   "mae_over_sd": 0.175
+  },
+  "CD": {
+   "n": 1983,
+   "share": 49.4,
+   "mae": 0.331,
+   "within": 15.6,
+   "ef": 0.84,
+   "mae_over_sd": 0.343
+  },
+  "all": {
+   "n": 4015,
+   "share": 100.0,
+   "mae": 0.248,
+   "within": 18.6,
+   "ef": 1.0,
+   "mae_over_sd": 0.258
+  },
+  "odds_ratio": 1.5,
+  "spearman_sigma_err": 0.25,
+  "spearman_cv_err": -0.03,
+  "spearman_all": 0.932,
+  "spearman_conf": 0.906,
+  "spearman_A": 0.891,
+  "JARVIS_metals_in_A": 1,
+  "cv_rule": {
+   "A_share": 52.0,
+   "A_n": 2087,
+   "A_mae": 0.297,
+   "A_within": 17.2,
+   "A_ef": 0.92,
+   "AB_mae": 0.278,
+   "CD_mae": 0.183
+  }
+ },
+ "bg_test": {
+  "A": {
+   "n": 234,
+   "share": 33.2,
+   "mae": 0.04,
+   "within": 94.9,
+   "ef": 1.49,
+   "mae_over_sd": 0.025
+  },
+  "B": {
+   "n": 71,
+   "share": 10.1,
+   "mae": 0.016,
+   "within": 98.6,
+   "ef": 1.55,
+   "mae_over_sd": 0.01
+  },
+  "C": {
+   "n": 262,
+   "share": 37.2,
+   "mae": 0.512,
+   "within": 39.3,
+   "ef": 0.62,
+   "mae_over_sd": 0.316
+  },
+  "D": {
+   "n": 138,
+   "share": 19.6,
+   "mae": 0.561,
+   "within": 39.1,
+   "ef": 0.61,
+   "mae_over_sd": 0.347
+  },
+  "AB": {
+   "n": 305,
+   "share": 43.3,
+   "mae": 0.034,
+   "within": 95.7,
+   "ef": 1.5,
+   "mae_over_sd": 0.021
+  },
+  "CD": {
+   "n": 400,
+   "share": 56.7,
+   "mae": 0.529,
+   "within": 39.2,
+   "ef": 0.62,
+   "mae_over_sd": 0.327
+  },
+  "all": {
+   "n": 705,
+   "share": 100.0,
+   "mae": 0.315,
+   "within": 63.7,
+   "ef": 1.0,
+   "mae_over_sd": 0.195
+  },
+  "odds_ratio": 34.8,
+  "spearman_sigma_err": 0.85,
+  "spearman_cv_err": -0.53,
+  "cv_rule": {
+   "A_share": 14.2,
+   "A_n": 100,
+   "A_mae": 0.426,
+   "A_within": 42.0,
+   "A_ef": 0.66,
+   "AB_mae": 0.399,
+   "CD_mae": 0.288
+  }
+ },
+ "bg_ext": {
+  "A": {
+   "n": 734,
+   "share": 18.3,
+   "mae": 0.04,
+   "within": 97.5,
+   "ef": 1.98,
+   "mae_over_sd": 0.025
+  },
+  "B": {
+   "n": 635,
+   "share": 15.8,
+   "mae": 0.032,
+   "within": 97.3,
+   "ef": 1.97,
+   "mae_over_sd": 0.019
+  },
+  "C": {
+   "n": 1726,
+   "share": 43.0,
+   "mae": 1.134,
+   "within": 24.2,
+   "ef": 0.49,
+   "mae_over_sd": 0.7
+  },
+  "D": {
+   "n": 920,
+   "share": 22.9,
+   "mae": 1.025,
+   "within": 25.2,
+   "ef": 0.51,
+   "mae_over_sd": 0.633
+  },
+  "AB": {
+   "n": 1369,
+   "share": 34.1,
+   "mae": 0.036,
+   "within": 97.4,
+   "ef": 1.97,
+   "mae_over_sd": 0.022
+  },
+  "CD": {
+   "n": 2646,
+   "share": 65.9,
+   "mae": 1.096,
+   "within": 24.5,
+   "ef": 0.5,
+   "mae_over_sd": 0.677
+  },
+  "all": {
+   "n": 4015,
+   "share": 100.0,
+   "mae": 0.735,
+   "within": 49.4,
+   "ef": 1.0,
+   "mae_over_sd": 0.454
+  },
+  "odds_ratio": 117.3,
+  "spearman_sigma_err": 0.79,
+  "spearman_cv_err": -0.61,
+  "spearman_all": 0.699,
+  "spearman_conf": 0.261,
+  "spearman_A": 0.301,
+  "JARVIS_metals_in_A": 696,
+  "cv_rule": {
+   "A_share": 19.4,
+   "A_n": 780,
+   "A_mae": 1.292,
+   "A_within": 24.4,
+   "A_ef": 0.49,
+   "AB_mae": 1.209,
+   "CD_mae": 0.547
+  }
+ },
+ "ef_reversal": {
+  "cv_high_sigma_low": {
+   "n": 1547,
+   "median_sigma": 0.075,
+   "median_abs_pred": 2.01,
+   "mae": 0.354
+  },
+  "cv_low_sigma_low": {
+   "n": 801,
+   "median_sigma": 0.028,
+   "median_abs_pred": 0.11,
+   "mae": 0.147
+  }
+ },
+ "gap_bins": [
+  [
+   "0 (metal)",
+   2325,
+   696,
+   29.9,
+   0.72,
+   0.01,
+   1.03
+  ],
+  [
+   "0 to 0.5",
+   229,
+   22,
+   9.6,
+   1.09,
+   0.21,
+   1.19
+  ],
+  [
+   "0.5 to 1.5",
+   335,
+   8,
+   2.4,
+   0.81,
+   1.42,
+   0.8
+  ],
+  [
+   "1.5 to 3",
+   466,
+   2,
+   0.4,
+   0.56,
+   1.4,
+   0.56
+  ],
+  [
+   "above 3",
+   660,
+   6,
+   0.9,
+   0.73,
+   0.28,
+   0.73
+  ]
+ ]
+}

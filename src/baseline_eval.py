@@ -279,7 +279,7 @@ def main():
 
     logger.info("\n" + "=" * 80)
     logger.info("NOTE: Pre-trained MEGNet/M3GNet were trained on full Materials Project (~130K).")
-    logger.info("XtalTrust trained on only 7,041 structures (19x less data).")
+    logger.info("XtalTrust trained on only 7,041 structures (about 9x less data).")
     logger.info("=" * 80)
 
 

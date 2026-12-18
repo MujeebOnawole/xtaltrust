@@ -17,16 +17,18 @@ so a DFT group can accept reliable predictions and send the rest for calculation
 ## Headline results
 
 - **Accuracy on a compact dataset.** Trained on 7,041 Materials Project structures, the model
-  matches graph networks pre-trained on roughly 19x more data for formation energy
+  matches graph networks pre-trained on eight to ten times more data for formation energy
   (MAE 0.073 eV/atom, R² 0.989) and exceeds them for band gap (0.315 eV vs 0.532 eV).
-- **Bond awareness helps the electronic property.** Collapsing the four bond-type relations to
-  one costs band gap 0.056 in R² and 14% in RMSE, and leaves formation energy unchanged.
+- **Accuracy does not depend on separating the bond types.** A one-bond-type ensemble retrained
+  on the same split reaches a band-gap MAE of 0.287 eV and a formation-energy MAE of 0.060 eV/atom
+  (four bond types: 0.315 eV and 0.073 eV/atom). The four-type ensemble is the model carried
+  through the trust analysis.
 - **Trust transfers across databases.** Applied without retraining to 4,015 deduplicated
   JARVIS-DFT structures computed with a different functional, formation energy is ranked with a
   Spearman correlation of 0.93, and the band-gap predictions labelled Scenario A have a mean
   absolute error of 0.04 eV against 0.74 eV for the full set. Consensus is expressed on the
-  scale of the property: a coefficient of variation below 10% for formation energy, and an
-  absolute ensemble spread below 0.05 eV for band gap.
+  scale of the property: an ensemble standard deviation below 0.05 in its units (eV/atom for
+  formation energy, eV for band gap).
 
 ## Repository layout
 
@@ -44,14 +46,16 @@ so a DFT group can accept reliable predictions and send the rest for calculation
 │   ├── final_eval.py         # top-5 ensemble evaluation on the test set
 │   ├── baseline_eval.py      # MEGNet / M3GNet baselines (via MatGL)
 │   ├── xai.py                # per-atom occlusion, trust self-check, CIF export
+│   ├── trust_numbers.py      # trust scenarios and Tables 6 and 7 from the saved outputs
 │   ├── edge_ablation.py      # retrain with edges collapsed to one relation
 │   ├── edge_ablation_eval.py # compare 4-edge vs 1-edge on the test set
 │   ├── external_ood_download.py  # JARVIS-DFT download + vocabulary/stability filter
 │   ├── external_ood_dedup.py     # deduplicate the external set against training
 │   └── external_ood_eval.py      # external enrichment + Spearman by trust scenario
 ├── app/                      # Gradio app (inference + XAI + 3D viewer)
-├── data/                     # small tabular data + DATA_SOURCES.md (links to MP, JARVIS)
-├── results/                  # small result artifacts for the tables and figures
+├── data/                     # small tabular data, split_assignment.csv, DATA_SOURCES.md
+├── checkpoints/              # the five selected-ensemble checkpoints + best_models.json
+├── results/                  # result artifacts for the tables and figures (see Provenance)
 └── README.md
 ```
 
@@ -79,16 +83,45 @@ Each script is a standalone entry point and is run with `python src/<script>.py`
 
 ## Data
 
-Small tabular files are committed under `data/` and `results/`. Raw structures and
-model checkpoints are regenerated from the public sources documented in
+Small tabular files are committed under `data/` and `results/`. Raw structures are
+regenerated from the public sources documented in
 [`data/DATA_SOURCES.md`](data/DATA_SOURCES.md) (Materials Project, JARVIS-DFT).
+
+### Data split
+
+Training (80%, 5,632 crystals), validation (10%, 704) and test (10%, 705), stratified by crystal
+system. `src/build_data.py` makes the split (two-stage `train_test_split`, `random_state=42`), and
+`data/split_assignment.csv` lists it per crystal (`material_id`, `group`). Cross-validation
+(3 repeats x 5 folds) runs over the training and validation crystals only, and the test set is used
+once for the reported results.
+
+### Checkpoints
+
+`checkpoints/` holds the five-member selected ensemble used for every reported result and by the
+web app. The members are the five of the 15 cross-validation models (the all-model set) with the
+lowest validation formation-energy MAE. `checkpoints/best_models.json` lists each file with its MD5,
+repeat, fold and validation MAE, together with the test results of the selected ensemble.
+
+### Provenance
+
+| Result | File that produced it |
+|---|---|
+| Test predictions and metrics (705 crystals) | `results/test_predictions.csv`, `results/ensemble_summary.json` (`src/final_eval.py`) |
+| Trust scenarios, Tables 6 and 7 | `src/trust_numbers.py` writes `results/tables/numbers.json` |
+| Attribution outputs | `results/xai_results/` (`src/xai.py`); the `scenario` column there records explanation agreement |
+| External set (4,015 JARVIS-DFT structures) | `results/external_ood/ext_predictions.csv`, `data/ext_ood/` |
+| One-bond-type comparison, Table 5 and Figure 3 | `results/ablation_comparison.json`, `results/ablation_one_bond_type/` |
+
+Values in this repository are recomputed from the released checkpoints and data files, and the
+table lists the file that produced each number. Where a value differs slightly from the printed
+paper, this repository is the reference version.
 
 ## Web app
 
 The `app/` directory holds the Gradio application.
 It takes a CIF file and returns ensemble predictions, per-atom XAI attributions, the
-trust scenario, and an interactive 3D structure view. To run locally, download the
-five checkpoints into `app/models/` and run `python app/app.py`.
+trust scenario, and an interactive 3D structure view. To run locally, copy the
+five files from `checkpoints/` into `app/models/` and run `python app/app.py`.
 
 ## Requirements
 

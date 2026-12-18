@@ -1,44 +1,47 @@
 {
-  "ablation_dir": "/workspace/results_ablation_collapsed",
-  "full_results_dir": "/workspace/results",
-  "per_property": {
-    "formation_energy_per_atom": {
-      "full": {
-        "mae": 0.07286371325333334,
-        "rmse": 0.10351101667483506,
-        "r2": 0.9888504846981563,
-        "spearman": 0.9897992682231879,
-        "n": 705
-      },
-      "collapsed": {
-        "mae": 0.06154103093377664,
-        "rmse": 0.08868088331527303,
-        "r2": 0.9915589505181899,
-        "spearman": 0.9915204916685388,
-        "n": 705
-      },
-      "delta_mae_pct": -15.539535132103232,
-      "delta_r2": 0.00270846582003359,
-      "delta_spearman": 0.0017212234453509723
-    },
-    "band_gap": {
-      "full": {
-        "mae": 0.31494014242588936,
-        "rmse": 0.5896057926452644,
-        "r2": 0.8714142138482399,
-        "spearman": 0.8719263435430019,
-        "n": 705
-      },
-      "collapsed": {
-        "mae": 0.33109939839596314,
-        "rmse": 0.672331108859793,
-        "r2": 0.8155723606819094,
-        "spearman": 0.8657903205512265,
-        "n": 705
-      },
-      "delta_mae_pct": 5.130897524083112,
-      "delta_r2": -0.0558418531663305,
-      "delta_spearman": -0.006136022991775403
-    }
+ "description": "Four bond types (selected five-member ensemble, results/test_predictions.csv) against one bond type (five collapsed members retrained on the same split with the same repeat and fold assignments), scored on the same 705 test crystals.",
+ "per_property": {
+  "formation_energy_per_atom": {
+   "full": {
+    "mae": 0.07286371325333334,
+    "rmse": 0.10351101667483506,
+    "r2": 0.9888504846981563,
+    "spearman": 0.9897992682231879,
+    "n": 705
+   },
+   "collapsed": {
+    "mae": 0.06002757038382979,
+    "rmse": 0.0856643160048908,
+    "r2": 0.9923637042049402,
+    "spearman": 0.9919368934964741,
+    "n": 705
+   },
+   "bootstrap_95ci_mae_difference_collapsed_minus_full": [
+    -0.017769424244761467,
+    -0.007657413370907307
+   ],
+   "bootstrap_resamples": 2000
+  },
+  "band_gap": {
+   "full": {
+    "mae": 0.31494014242588936,
+    "rmse": 0.5896057926452644,
+    "r2": 0.8714142138482399,
+    "spearman": 0.871926343543002,
+    "n": 705
+   },
+   "collapsed": {
+    "mae": 0.28651533701022064,
+    "rmse": 0.5497414590167079,
+    "r2": 0.8882142454639135,
+    "spearman": 0.8753701886226327,
+    "n": 705
+   },
+   "bootstrap_95ci_mae_difference_collapsed_minus_full": [
+    -0.04967202991247177,
+    -0.00541717978194356
+   ],
+   "bootstrap_resamples": 2000
   }
+ }
 }
