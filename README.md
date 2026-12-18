@@ -23,6 +23,11 @@ so a DFT group can accept reliable predictions and send the rest for calculation
   on the same split reaches a band-gap MAE of 0.287 eV and a formation-energy MAE of 0.060 eV/atom
   (four bond types: 0.315 eV and 0.073 eV/atom). The four-type ensemble is the model carried
   through the trust analysis.
+- **The bond-type definition changes the explanations.** Per-atom occlusion attributions of a
+  one-type member correlate with those of a four-type member at a median Pearson r of 0.81
+  (formation energy) and 0.79 (band gap), against 0.98 and 0.94 among four-type members. Oxygen
+  and fluorine lower the formation energy by -0.048 and -0.081 eV/atom with four bond types and
+  by -0.018 and -0.043 eV/atom with one.
 - **Trust transfers across databases.** Applied without retraining to 4,015 deduplicated
   JARVIS-DFT structures computed with a different functional, formation energy is ranked with a
   Spearman correlation of 0.93, and the band-gap predictions labelled Scenario A have a mean
@@ -108,6 +113,7 @@ repeat, fold and validation MAE, together with the test results of the selected 
 | Trust scenarios, Tables 6 and 7 | `src/trust_numbers.py` writes `results/tables/numbers.json` |
 | Attribution outputs | `results/xai_results/` (`src/xai.py`); the `scenario` column there records explanation agreement |
 | External set (4,015 JARVIS-DFT structures) | `results/external_ood/ext_predictions.csv`, `data/ext_ood/` |
+| Attribution comparison, Tables S9 and S10 | `results/bond_type_attributions/` (occlusion of `src/xai.py` applied to the selected one-type member; `summary.md`) |
 | One-bond-type comparison, Table 5 and Figure 3 | `results/ablation_comparison.json`, `results/ablation_one_bond_type/` |
 
 Values in this repository are recomputed from the released checkpoints and data files, and the
