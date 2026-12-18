@@ -92,7 +92,7 @@ num["gap_bins"] = [[name, int(m.sum()), int((m & A).sum()), round(100 * float((m
 
 # element rules over the Scenario A test predictions (mean per structure, then over structures)
 detail = json.load(open(RES / "xai_results" / "xai_detailed.json"))
-old = json.load(open(RES / "xai_results" / "xai_summary.json"))["formation_energy_per_atom_element_rules"]
+from pymatgen.core import Element
 rules = {}
 for k, p in PROP.items():
     acc = {}
@@ -105,7 +105,7 @@ for k, p in PROP.items():
         for el, v in by.items():
             acc.setdefault(el, []).append(float(np.mean(v)))
     rules[k] = {el: {"mean": float(np.mean(v)), "std": float(np.std(v)), "n": len(v),
-                     "metal": old[el]["is_metal"] if el in old else None} for el, v in acc.items()}
+                     "metal": bool(Element(el).is_metal)} for el, v in acc.items()}
 
 (OUT / "numbers.json").write_text(json.dumps(num, indent=1))
 (OUT / "element_rules.json").write_text(json.dumps(rules, indent=1))

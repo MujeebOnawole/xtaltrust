@@ -52,7 +52,6 @@ so a DFT group can accept reliable predictions and send the rest for calculation
 │   ├── external_ood_download.py  # JARVIS-DFT download + vocabulary/stability filter
 │   ├── external_ood_dedup.py     # deduplicate the external set against training
 │   └── external_ood_eval.py      # external enrichment + Spearman by trust scenario
-├── app/                      # Gradio app (inference + XAI + 3D viewer)
 ├── data/                     # small tabular data, split_assignment.csv, DATA_SOURCES.md
 ├── checkpoints/              # the five selected-ensemble checkpoints + best_models.json
 ├── results/                  # result artifacts for the tables and figures (see Provenance)
@@ -97,8 +96,7 @@ once for the reported results.
 
 ### Checkpoints
 
-`checkpoints/` holds the five-member selected ensemble used for every reported result and by the
-web app. The members are the five of the 15 cross-validation models (the all-model set) with the
+`checkpoints/` holds the five-member selected ensemble used for every reported result. The members are the five of the 15 cross-validation models (the all-model set) with the
 lowest validation formation-energy MAE. `checkpoints/best_models.json` lists each file with its MD5,
 repeat, fold and validation MAE, together with the test results of the selected ensemble.
 
@@ -116,18 +114,10 @@ Values in this repository are recomputed from the released checkpoints and data 
 table lists the file that produced each number. Where a value differs slightly from the printed
 paper, this repository is the reference version.
 
-## Web app
-
-The `app/` directory holds the Gradio application.
-It takes a CIF file and returns ensemble predictions, per-atom XAI attributions, the
-trust scenario, and an interactive 3D structure view. To run locally, copy the
-five files from `checkpoints/` into `app/models/` and run `python app/app.py`.
-
 ## Requirements
 
 - Python 3.10+
 - PyTorch, PyTorch Geometric, pymatgen, scikit-learn, Optuna, scipy, pandas, numpy
-- App only: gradio, plotly
 - Baselines only: matgl
 - External OOD only: jarvis-tools
 
